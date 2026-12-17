@@ -2,16 +2,49 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
+import { useEffect, useRef, useState } from "react"
+import { Pause, Play } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
 export default function HeroSlider() {
   const reduceMotion = useReducedMotion()
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  const [videoReady, setVideoReady] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [videoError, setVideoError] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+
+    if (!video || reduceMotion !== false) return
+
+    video.play().catch(() => {
+      setIsPlaying(false)
+    })
+  }, [reduceMotion])
+
+  async function toggleVideo() {
+    const video = videoRef.current
+
+    if (!video) return
+
+    if (video.paused) {
+      try {
+        await video.play()
+      } catch {
+        setIsPlaying(false)
+      }
+    } else {
+      video.pause()
+    }
+  }
 
   return (
     <section className="relative isolate w-full min-h-[600px] h-[82svh] md:h-[86vh] md:min-h-[650px] max-h-[1000px] flex items-center overflow-hidden bg-[#242424] text-white">
 
-      {/* Imagine principala */}
+      {/* Imagine de rezerva */}
       <Image
         src="/images/homepage.webp"
         alt="Casa moderna cu riflaje WPC, deck si piatra flexibila TERAHAUS"
@@ -21,14 +54,50 @@ export default function HeroSlider() {
         priority
       />
 
+      {/* Fundal video */}
+      {reduceMotion === false && !videoError && (
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          onPlaying={() => {
+            setVideoReady(true)
+            setIsPlaying(true)
+          }}
+          onPause={() => setIsPlaying(false)}
+          onError={() => {
+            setVideoError(true)
+            setVideoReady(false)
+            setIsPlaying(false)
+          }}
+          className={`absolute inset-0 w-full h-full object-cover object-[65%_center] md:object-center transition-opacity duration-1000 ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source
+            src="/videos/homepage.mp4"
+            type="video/mp4"
+            onError={() => {
+              setVideoError(true)
+              setVideoReady(false)
+              setIsPlaying(false)
+            }}
+          />
+        </video>
+      )}
+
       {/* Gradient desktop */}
-      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black/75 via-black/30 to-transparent" />
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black/75 via-black/30 to-transparent pointer-events-none" />
 
       {/* Gradient mobil */}
-      <div className="absolute inset-0 md:hidden bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+      <div className="absolute inset-0 md:hidden bg-gradient-to-t from-black/85 via-black/35 to-black/10 pointer-events-none" />
 
       {/* Gradient inferior */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
 
       {/* Continut */}
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 pt-20 md:pt-0">
@@ -121,11 +190,32 @@ export default function HeroSlider() {
         </span>
       </a>
 
-      {/* Semnatura brand */}
-      <div className="absolute bottom-9 right-10 lg:right-16 xl:right-20 z-20 hidden lg:block">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-white/65">
+      {/* Control video si semnatura brand */}
+      <div className="absolute bottom-6 md:bottom-9 right-6 sm:right-10 lg:right-16 xl:right-20 z-20 flex items-center gap-5">
+
+        <span className="hidden lg:block text-[10px] uppercase tracking-[0.3em] text-white/65">
           Designed for modern living
         </span>
+
+        {reduceMotion === false && !videoError && (
+          <button
+            type="button"
+            onClick={toggleVideo}
+            aria-label={
+              isPlaying
+                ? "Oprește videoclipul"
+                : "Redă videoclipul"
+            }
+            className="flex items-center justify-center w-11 h-11 border border-white/40 rounded-full bg-black/15 backdrop-blur-sm text-white/90 hover:bg-white hover:text-[#242424] transition-colors duration-300"
+          >
+            {isPlaying ? (
+              <Pause size={17} strokeWidth={1.5} />
+            ) : (
+              <Play size={17} strokeWidth={1.5} />
+            )}
+          </button>
+        )}
+
       </div>
 
     </section>
