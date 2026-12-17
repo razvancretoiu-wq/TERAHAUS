@@ -120,30 +120,18 @@ export default function HeroSlider() {
             initial={reduceMotion ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-[42px] sm:text-[54px] md:text-[64px] lg:text-[76px] xl:text-[86px] font-medium leading-[1.08] tracking-[-0.045em] mb-6"
+            className="text-[42px] sm:text-[54px] md:text-[64px] lg:text-[76px] xl:text-[86px] font-medium leading-[1.08] tracking-[-0.045em] mb-9 md:mb-10"
           >
             Arhitectura începe
             <br />
             cu detaliile.
           </motion.h1>
 
-          {/* Descriere */}
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="max-w-[540px] text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/85 mb-9"
-          >
-            Riflaje, deck WPC și piatră flexibilă.
-            Materiale premium pentru spații interioare
-            și exterioare contemporane.
-          </motion.p>
-
           {/* Butoane */}
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
             className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto"
           >
 
