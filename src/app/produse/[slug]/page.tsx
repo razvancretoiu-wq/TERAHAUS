@@ -1,22 +1,63 @@
+
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import type { Metadata } from "next"
+import {
+  ArrowUpRight,
+  ChevronRight,
+  Check,
+  MessageCircle,
+  Truck,
+  MapPin,
+} from "lucide-react"
 import { products } from "@/data/products"
+import ProductGallery from "@/components/ProductGallery"
 
 const categoryLabel: Record<string, string> = {
-  "panouri-decorative": "Panouri Decorative",
+  "panouri-decorative": "Panouri decorative",
   deck: "Deck WPC",
-  "piatra-flexibila": "Piatră Flexibilă",
-  "riflaje-interior": "Riflaje Interior",
-  "riflaje-exterior": "Riflaje Exterior",
+  "piatra-flexibila": "Piatră flexibilă",
+  "riflaje-interior": "Riflaje interior",
+  "riflaje-exterior": "Riflaje exterior",
   accesorii: "Accesorii",
+}
+
+type PageProps = {
+  params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params
+
+  const product = products.find(
+    (p) => p.slug === slug && p.active !== false
+  )
+
+  if (!product) {
+    return {
+      title: "Produs indisponibil | TERAHAUS",
+    }
+  }
+
+  return {
+    title: `${product.title} | TERAHAUS`,
+    description:
+      product.short ||
+      `Descoperă ${product.title} din colecția TERAHAUS.`,
+    openGraph: {
+      title: `${product.title} | TERAHAUS`,
+      description: product.short,
+      images: [product.image],
+    },
+  }
 }
 
 export default async function ProductPage({
   params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+}: PageProps) {
   const { slug } = await params
 
   const product = products.find(
@@ -27,21 +68,22 @@ export default async function ProductPage({
     return notFound()
   }
 
-  const productImages = product.images?.length
-    ? product.images
-    : [product.image]
+  const productImages = Array.from(
+    new Set([
+      product.image,
+      ...(product.images || []),
+    ])
+  ).filter(Boolean)
 
-  const related = products
-    .filter(
-      (p) =>
-        p.category === product.category &&
-        p.slug !== product.slug &&
-        p.active !== false
-    )
+  const collection = products.filter(
+    (p) =>
+      p.category === product.category &&
+      p.active !== false
+  )
+
+  const related = collection
+    .filter((p) => p.slug !== product.slug)
     .slice(0, 4)
-
-  const isDecorativePanel =
-    product.category === "panouri-decorative"
 
   const isFlexibleStone =
     product.category === "piatra-flexibila"
@@ -49,230 +91,418 @@ export default async function ProductPage({
   const currentCategoryLabel =
     categoryLabel[product.category] ?? product.category
 
+  const whatsappUrl =
+    `https://wa.me/40727608654?text=${encodeURIComponent(
+      `Bună! Aș dori o ofertă pentru produsul ${product.title}.`
+    )}`
+
   return (
-    <main className="bg-white pb-20 pt-32">
-      <div className="mx-auto max-w-7xl px-6">
+    <main className="bg-[#F8F7F4] text-[#242424] pb-16 md:pb-24">
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 xl:px-20">
 
         {/* Navigare */}
-        <div className="mb-6 text-sm text-gray-500">
-          <Link href="/" className="hover:underline">
+        <nav
+          aria-label="Navigare"
+          className="flex flex-wrap items-center gap-2 pt-6 md:pt-8 pb-7 md:pb-10 text-[11px] md:text-xs text-neutral-500"
+        >
+          <Link
+            href="/"
+            className="hover:text-[#A65A25]"
+          >
             Acasă
           </Link>
 
-          {" / "}
+          <ChevronRight size={12} />
 
-          <Link href="/produse" className="hover:underline">
-            Produse
+          <Link
+            href="/produse"
+            className="hover:text-[#A65A25]"
+          >
+            Colecții
           </Link>
 
-          {" / "}
+          <ChevronRight size={12} />
 
           <Link
             href={`/produse?cat=${product.category}`}
-            className="hover:underline"
+            className="hover:text-[#A65A25]"
           >
             {currentCategoryLabel}
           </Link>
 
-          {" / "}
+          <ChevronRight size={12} />
 
-          <span className="text-gray-800">
+          <span className="text-[#242424]">
             {product.title}
           </span>
-        </div>
+        </nav>
 
-        {/* Imagini și informații produs */}
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+        {/* Produs */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-14 xl:gap-20 items-start">
 
-          <div className="w-full space-y-6">
-            {productImages.map((img, index) => (
-              <div
-                key={`${img}-${index}`}
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-white"
-              >
-                <Image
-                  src={img}
-                  alt={`${product.title} - imagine ${index + 1}`}
-                  fill
-                  priority={index === 0}
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className={`rounded-2xl ${
-                    isDecorativePanel
-                      ? "object-cover object-top"
-                      : "object-cover"
-                  }`}
-                />
+          {/* Galerie foto */}
+          <ProductGallery
+            key={product.slug}
+            images={productImages}
+            title={product.title}
+            badge={product.badge}
+          />
 
-                {index === 0 && product.badge && (
-                  <span className="absolute left-4 top-4 rounded-full bg-black px-3 py-1 text-xs text-white">
-                    {product.badge}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
+          {/* Informatii produs */}
+          <div className="min-w-0 lg:pt-3">
 
-          {/* Detalii produs */}
-          <div className="lg:pt-2">
-            <p className="text-sm text-gray-500">
-              {currentCategoryLabel}
-            </p>
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-8 h-px bg-[#C8732D]" />
 
-            <h1 className="mt-2 text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl">
+              <span className="text-[10px] md:text-xs uppercase tracking-[0.18em] text-[#A65A25] font-medium">
+                {currentCategoryLabel}
+              </span>
+            </div>
+
+            <h1 className="text-[32px] sm:text-[40px] xl:text-[48px] font-medium leading-[1.12] tracking-[-0.045em]">
               {product.title}
             </h1>
 
             {product.short && (
-              <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base">
+              <p className="mt-5 text-sm md:text-base leading-relaxed text-neutral-600">
                 {product.short}
               </p>
             )}
 
-            {product.features?.length > 0 && (
-              <ul className="mt-6 space-y-2 text-sm text-gray-700">
-                {product.features.map((feature, index) => (
-                  <li
-                    key={`${feature}-${index}`}
-                    className="flex gap-2"
-                  >
-                    <span className="mt-[6px] inline-block h-2 w-2 shrink-0 rounded-full bg-black" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {/* Alte produse din colectie */}
+            {collection.length > 1 && (
+              <div className="mt-7 border-t border-[#DEDAD4] pt-6">
 
-            {/* Adeziv pentru piatră flexibilă */}
-            {isFlexibleStone && (
-              <div className="mt-8 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">
-                  Montaj recomandat
+                <p className="text-[10px] uppercase tracking-[0.18em] text-neutral-500 mb-4">
+                  Descoperă colecția
                 </p>
 
-                <h2 className="mt-2 text-lg font-semibold text-neutral-900">
-                  Adeziv special pentru piatră flexibilă
-                </h2>
+                <div className="flex flex-wrap gap-2">
 
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  Pentru montaj recomandăm utilizarea adezivului special
-                  destinat pietrei flexibile.
-                </p>
+                  {collection.map((item) => {
+                    const isCurrent =
+                      item.slug === product.slug
 
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl bg-white p-4">
-                    <p className="text-xs text-gray-500">
-                      Ambalaj
-                    </p>
-                    <p className="mt-1 font-semibold">
-                      35 kg
-                    </p>
-                  </div>
+                    return (
+                      <Link
+                        key={item.slug}
+                        href={`/produse/${item.slug}`}
+                        title={item.title}
+                        aria-label={item.title}
+                        aria-current={
+                          isCurrent ? "page" : undefined
+                        }
+                        className={`relative w-16 h-16 md:w-[76px] md:h-[76px] bg-white border-2 transition-colors ${
+                          isCurrent
+                            ? "border-[#C8732D]"
+                            : "border-transparent hover:border-[#242424]"
+                        }`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          sizes="76px"
+                          className="object-contain"
+                        />
 
-                  <div className="rounded-xl bg-white p-4">
-                    <p className="text-xs text-gray-500">
-                      Acoperire
-                    </p>
-                    <p className="mt-1 font-semibold">
-                      10–14 m²
-                    </p>
-                  </div>
+                        {isCurrent && (
+                          <span className="absolute right-0 bottom-0 bg-[#C8732D] text-white p-0.5">
+                            <Check size={12} />
+                          </span>
+                        )}
+                      </Link>
+                    )
+                  })}
 
-                  <div className="rounded-xl bg-white p-4">
-                    <p className="text-xs text-gray-500">
-                      Preț
-                    </p>
-                    <p className="mt-1 font-semibold">
-                      310 lei
-                    </p>
-                  </div>
                 </div>
+
               </div>
             )}
 
-            {/* Butoane contact */}
-            <div className="mt-8 flex flex-wrap gap-3">
+            {/* Butoane oferta */}
+            <div className="mt-8 flex flex-col gap-3">
+
               <a
-                href={`https://wa.me/40727608654?text=${encodeURIComponent(
-                  `Bună! Vreau detalii pentru: ${product.title}`
-                )}`}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-[#C8732D] px-6 py-3 text-xs uppercase tracking-wider text-white transition-colors hover:bg-[#B96524] sm:text-sm"
+                className="group flex items-center justify-between gap-4 bg-[#242424] text-white px-5 md:px-6 py-4 md:py-5 text-sm font-medium hover:bg-[#A65A25] transition-colors"
               >
-                Cere ofertă pe WhatsApp
+                <span className="flex items-center gap-3">
+                  <MessageCircle
+                    size={20}
+                    strokeWidth={1.5}
+                  />
+
+                  Solicită ofertă pe WhatsApp
+                </span>
+
+                <ArrowUpRight
+                  size={19}
+                  strokeWidth={1.5}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </a>
 
               <Link
                 href="/contact"
-                className="rounded-full border border-gray-300 px-6 py-3 text-xs uppercase tracking-wider transition-colors hover:bg-gray-100 sm:text-sm"
+                className="flex items-center justify-center border border-[#242424] px-6 py-4 text-sm font-medium hover:bg-[#242424] hover:text-white transition-colors"
               >
-                Contact
+                Contactează-ne
               </Link>
+
             </div>
+
+            {/* Servicii */}
+            <div className="mt-6 grid grid-cols-2 gap-3">
+
+              <div className="flex items-center gap-3 text-xs text-neutral-600">
+                <Truck
+                  size={21}
+                  strokeWidth={1.3}
+                  className="shrink-0"
+                />
+
+                <span>Livrare națională</span>
+              </div>
+
+              <Link
+                href="/contact"
+                className="flex items-center gap-3 text-xs text-neutral-600 hover:text-[#A65A25]"
+              >
+                <MapPin
+                  size={21}
+                  strokeWidth={1.3}
+                  className="shrink-0"
+                />
+
+                <span>Depozit București</span>
+              </Link>
+
+            </div>
+
+            {/* Caracteristici tehnice */}
+            {product.features?.length > 0 && (
+              <section className="mt-9 border-t border-[#DEDAD4] pt-7">
+
+                <h2 className="text-xl md:text-2xl font-medium tracking-tight">
+                  Specificații și caracteristici
+                </h2>
+
+                <ul className="mt-5">
+
+                  {product.features.map((feature, index) => (
+                    <li
+                      key={`${feature}-${index}`}
+                      className="flex items-start gap-3 border-b border-[#DEDAD4] py-3.5 text-sm leading-relaxed text-neutral-700"
+                    >
+                      <Check
+                        size={16}
+                        strokeWidth={1.5}
+                        className="mt-0.5 shrink-0 text-[#A65A25]"
+                      />
+
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+
+                </ul>
+
+              </section>
+            )}
+
+            {/* Adeziv pentru piatra flexibila */}
+            {isFlexibleStone && (
+              <section className="mt-8 bg-[#EAE5DE] p-5 md:p-7">
+
+                <p className="text-[10px] uppercase tracking-[0.18em] text-[#A65A25] mb-3">
+                  Montaj recomandat
+                </p>
+
+                <h2 className="text-xl font-medium tracking-tight">
+                  Adeziv special pentru piatră flexibilă
+                </h2>
+
+                <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+                  Pentru montaj recomandăm utilizarea
+                  adezivului special destinat pietrei
+                  flexibile.
+                </p>
+
+                <div className="mt-5 grid grid-cols-3 gap-2">
+
+                  <div className="bg-[#F8F7F4] p-3">
+                    <p className="text-[10px] text-neutral-500">
+                      Ambalaj
+                    </p>
+                    <p className="mt-2 text-sm md:text-base font-medium">
+                      35 kg
+                    </p>
+                  </div>
+
+                  <div className="bg-[#F8F7F4] p-3">
+                    <p className="text-[10px] text-neutral-500">
+                      Acoperire
+                    </p>
+                    <p className="mt-2 text-sm md:text-base font-medium">
+                      10–14 m²
+                    </p>
+                  </div>
+
+                  <div className="bg-[#F8F7F4] p-3">
+                    <p className="text-[10px] text-neutral-500">
+                      Preț
+                    </p>
+                    <p className="mt-2 text-sm md:text-base font-medium">
+                      310 lei
+                    </p>
+                  </div>
+
+                </div>
+
+              </section>
+            )}
+
           </div>
+
         </div>
 
         {/* Produse similare */}
         {related.length > 0 && (
-          <section className="mt-20">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-2xl font-semibold">
-                Produse similare
-              </h2>
+          <section className="mt-16 md:mt-24 lg:mt-28 border-t border-[#DEDAD4] pt-12 md:pt-16">
+
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8 md:mb-12">
+
+              <div>
+
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-8 h-px bg-[#C8732D]" />
+
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#A65A25]">
+                    Mai multă inspirație
+                  </span>
+                </div>
+
+                <h2 className="text-[30px] md:text-[44px] font-medium tracking-[-0.045em] leading-tight">
+                  Descoperă și alte variante.
+                </h2>
+
+              </div>
 
               <Link
                 href={`/produse?cat=${product.category}`}
-                className="text-sm underline underline-offset-4"
+                className="inline-flex items-center gap-5 text-sm border-b border-[#242424] pb-2 self-start md:self-auto hover:text-[#A65A25]"
               >
-                Vezi categoria
+                Vezi colecția
+                <ArrowUpRight size={17} />
               </Link>
+
             </div>
 
-            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((relatedProduct) => (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 md:gap-x-6">
+
+              {related.map((item) => (
                 <Link
-                  key={relatedProduct.slug}
-                  href={`/produse/${relatedProduct.slug}`}
-                  className="group block"
+                  key={item.slug}
+                  href={`/produse/${item.slug}`}
+                  className="group block min-w-0"
                 >
-                  <div className="bg-white transition-all duration-500 hover:-translate-y-1">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white">
-                      <Image
-                        src={relatedProduct.image}
-                        alt={relatedProduct.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className={`rounded-2xl transition-transform duration-700 group-hover:scale-105 ${
-                          relatedProduct.category === "panouri-decorative"
-                            ? "object-cover object-top"
-                            : "object-cover"
-                        }`}
+
+                  <div className="relative aspect-[4/5] overflow-hidden bg-white">
+
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 1023px) 50vw, 25vw"
+                      className="object-contain transition-transform duration-700 group-hover:scale-[1.045]"
+                    />
+
+                    {item.badge && (
+                      <span className="absolute top-3 left-3 bg-[#242424] text-white px-2 py-1 text-[9px] uppercase tracking-wider">
+                        {item.badge}
+                      </span>
+                    )}
+
+                    <div className="absolute bottom-3 right-3 w-9 h-9 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-[#F8F7F4] group-hover:bg-[#242424] group-hover:text-white transition-colors">
+                      <ArrowUpRight
+                        size={18}
+                        strokeWidth={1.4}
                       />
-
-                      {relatedProduct.badge && (
-                        <span className="absolute left-4 top-4 rounded-full bg-black px-3 py-1 text-xs text-white">
-                          {relatedProduct.badge}
-                        </span>
-                      )}
                     </div>
 
-                    <div className="pt-4">
-                      <h3 className="text-base font-semibold leading-snug">
-                        {relatedProduct.title}
-                      </h3>
-
-                      <p className="mt-3 inline-block text-xs underline underline-offset-4">
-                        Vezi detalii
-                      </p>
-                    </div>
                   </div>
+
+                  <div className="pt-4">
+
+                    <p className="text-[9px] md:text-[10px] uppercase tracking-wider text-neutral-500">
+                      {currentCategoryLabel}
+                    </p>
+
+                    <h3 className="mt-2 text-sm md:text-lg font-medium leading-snug group-hover:text-[#A65A25] transition-colors">
+                      {item.title}
+                    </h3>
+
+                    <div className="mt-4 border-t border-[#DEDAD4] pt-3 flex items-center justify-between">
+
+                      <span className="text-xs text-neutral-500">
+                        Vezi detalii
+                      </span>
+
+                      <ArrowUpRight size={14} />
+
+                    </div>
+
+                  </div>
+
                 </Link>
               ))}
+
             </div>
+
           </section>
         )}
 
+        {/* Consultanta */}
+        <section className="mt-16 md:mt-24 bg-[#242424] text-white px-6 py-10 md:px-12 md:py-14 lg:px-16">
+
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+
+            <div>
+
+              <p className="text-[10px] uppercase tracking-[0.18em] text-white/50 mb-4">
+                Consultanță TERAHAUS
+              </p>
+
+              <h2 className="text-[30px] md:text-[44px] font-medium tracking-[-0.04em] leading-tight">
+                Ai nevoie de ajutor?
+              </h2>
+
+              <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-white/65">
+                Te ajutăm să alegi materialele potrivite
+                și să estimezi necesarul pentru proiectul tău.
+              </p>
+
+            </div>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-8 bg-white text-[#242424] px-6 py-4 text-sm font-medium hover:bg-[#C8732D] hover:text-white transition-colors"
+            >
+              Discută cu noi
+              <ArrowUpRight size={18} />
+            </a>
+
+          </div>
+
+        </section>
+
       </div>
+
     </main>
   )
 }
