@@ -1,3 +1,26 @@
+export type ProductCategory =
+  | "riflaje-exterior"
+  | "riflaje-interior"
+  | "deck"
+  | "deck-wpc"
+  | "panouri-decorative"
+  | "piatra-flexibila"
+  | "accesorii"
+
+export type Product = {
+  title: string
+  slug: string
+  category: ProductCategory
+  image: string
+  images: string[]
+  badge?: string
+  active?: boolean
+  short: string
+  features: string[]
+}
+
+export const products: Product[] = [
+  {
     title: "Riflaj WPC Coextrudat – NEGRU",
     slug: "riflaj-wpc-coextrudat-negru",
     category: "riflaje-exterior",
