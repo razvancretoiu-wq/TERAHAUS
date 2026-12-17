@@ -516,8 +516,12 @@ export const products: Product[] = [
     slug: "riflaj-wpc-coextrudat-walnut-color",
     category: "riflaje-exterior",
     active: true,
-    image: "/p4.jpg",
-    images: ["/p4.jpg", "/p4-2.jpg"],
+    image: "/images/products/riflaje-exterior/walnut/01.webp",
+images: [
+  "/images/products/riflaje-exterior/walnut/01.webp",
+  "/images/products/riflaje-exterior/walnut/02.webp",
+  "/images/products/riflaje-exterior/walnut/03.webp",
+],
     short:
       "Riflaj WPC premium, coextrudat, generația a II-a, potrivit pentru placarea pereților, tavanelor și gardurilor la exterior.",
     features: [
