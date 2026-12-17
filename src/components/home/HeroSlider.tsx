@@ -11,18 +11,28 @@ export default function HeroSlider() {
   const reduceMotion = useReducedMotion()
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  const [videoReady, setVideoReady] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const [videoError, setVideoError] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
 
-    if (!video || reduceMotion !== false) return
+    if (!video || reduceMotion === true) return
+
+    let cancelled = false
+
+    video.muted = true
 
     video.play().catch(() => {
-      setIsPlaying(false)
+      if (!cancelled) {
+        setIsPlaying(false)
+        setVideoError(true)
+      }
     })
+
+    return () => {
+      cancelled = true
+    }
   }, [reduceMotion])
 
   async function toggleVideo() {
@@ -35,6 +45,7 @@ export default function HeroSlider() {
         await video.play()
       } catch {
         setIsPlaying(false)
+        setVideoError(true)
       }
     } else {
       video.pause()
@@ -44,50 +55,36 @@ export default function HeroSlider() {
   return (
     <section className="relative isolate w-full min-h-[600px] h-[82svh] md:h-[86vh] md:min-h-[650px] max-h-[1000px] flex items-center overflow-hidden bg-[#242424] text-white">
 
-      {/* Imagine de rezerva */}
-      <Image
-        src="/images/homepage.webp"
-        alt="Casa moderna cu riflaje WPC, deck si piatra flexibila TERAHAUS"
-        fill
-        sizes="100vw"
-        className="object-cover object-[65%_center] md:object-center"
-        priority
-      />
+      {/* Imagine de rezerva - doar in caz de eroare */}
+      {(videoError || reduceMotion === true) && (
+        <Image
+          src="/images/homepage.webp"
+          alt="Casa moderna cu riflaje WPC, deck si piatra flexibila TERAHAUS"
+          fill
+          sizes="100vw"
+          className="object-cover object-[65%_center] md:object-center"
+        />
+      )}
 
-      {/* Fundal video */}
-      {reduceMotion === false && !videoError && (
+      {/* Fundal video - incarcare directa */}
+      {reduceMotion !== true && !videoError && (
         <video
           ref={videoRef}
+          src="/videos/homepage.mp4"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
-          onPlaying={() => {
-            setVideoReady(true)
-            setIsPlaying(true)
-          }}
+          onPlaying={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           onError={() => {
             setVideoError(true)
-            setVideoReady(false)
             setIsPlaying(false)
           }}
-          className={`absolute inset-0 w-full h-full object-cover object-[65%_center] md:object-center transition-opacity duration-1000 ${
-            videoReady ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <source
-            src="/videos/homepage.mp4"
-            type="video/mp4"
-            onError={() => {
-              setVideoError(true)
-              setVideoReady(false)
-              setIsPlaying(false)
-            }}
-          />
-        </video>
+          className="absolute inset-0 w-full h-full object-cover object-[65%_center] md:object-center"
+        />
       )}
 
       {/* Gradient desktop */}
@@ -197,7 +194,7 @@ export default function HeroSlider() {
           Designed for modern living
         </span>
 
-        {reduceMotion === false && !videoError && (
+        {reduceMotion !== true && !videoError && (
           <button
             type="button"
             onClick={toggleVideo}
