@@ -5,27 +5,27 @@ const categories = [
   {
     title: "Riflaje exterior",
     image: "/images/categories/riflaje-exterior.webp",
-    href: "/riflaje-exterior",
+    href: "/produse?cat=riflaje-exterior",
   },
   {
     title: "Riflaje interior",
     image: "/images/categories/riflaje-interior.webp",
-    href: "/riflaje-interior",
+    href: "/produse?cat=riflaje-interior",
   },
   {
     title: "Deck WPC",
     image: "/images/categories/deck-wpc.webp",
-    href: "/deck-wpc",
+    href: "/produse?cat=deck",
   },
   {
     title: "Piatră flexibilă",
     image: "/images/categories/piatra-flexibila.webp",
-    href: "/piatra-flexibila",
+    href: "/produse?cat=piatra-flexibila",
   },
   {
     title: "Accesorii",
     image: "/images/categories/accesorii.webp",
-    href: "/accesorii",
+    href: "/produse?cat=accesorii",
   },
 ]
 
