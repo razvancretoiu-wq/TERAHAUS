@@ -1,56 +1,87 @@
-import { MessageCircle, ShieldCheck, Award } from "lucide-react"
+
+import {
+  Award,
+  Package,
+  Truck,
+  MessageCircle,
+} from "lucide-react"
+
+const benefits = [
+  {
+    icon: Award,
+    title: "Calitate premium",
+    description: "Materiale atent selecționate",
+  },
+  {
+    icon: Package,
+    title: "Stoc propriu",
+    description: "Produse disponibile din stoc",
+  },
+  {
+    icon: Truck,
+    title: "Livrare națională",
+    description: "Oriunde în România",
+  },
+  {
+    icon: MessageCircle,
+    title: "Consultanță gratuită",
+    description: "Te ajutăm să alegi corect",
+  },
+]
 
 export default function BenefitsBar() {
   return (
-    <section className="py-16 border-t border-b bg-white">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
+    <section
+      aria-label="Avantajele TERAHAUS"
+      className="bg-white text-[#242424] border-y border-[#EAE5DE] py-10 md:py-14 lg:py-16"
+    >
 
-        {/* 1 */}
-        <div className="flex items-start gap-5">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-black/5">
-            <MessageCircle className="h-7 w-7 text-black" />
-          </div>
-          <div>
-            <p className="font-semibold text-black">
-              Consultanță Gratuită
-            </p>
-            <p className="text-sm text-gray-500 mt-1">
-              Te ajutăm să alegi corect
-            </p>
-          </div>
-        </div>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 xl:px-20">
 
-        {/* 2 */}
-        <div className="flex items-start gap-5">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-black/5">
-            <ShieldCheck className="h-7 w-7 text-black" />
-          </div>
-          <div>
-            <p className="font-semibold text-black">
-              Durabilitate Garantată
-            </p>
-            <p className="text-sm text-gray-500 mt-1">
-              Materiale WPC rezistente în timp
-            </p>
-          </div>
-        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 lg:gap-y-0">
 
-        {/* 3 */}
-        <div className="flex items-start gap-5">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-black/5">
-            <Award className="h-7 w-7 text-black" />
-          </div>
-          <div>
-            <p className="font-semibold text-black">
-              Calitate Certificată
-            </p>
-            <p className="text-sm text-gray-500 mt-1">
-              Standard european, finisaj premium
-            </p>
-          </div>
+          {benefits.map((benefit, index) => {
+            const Icon = benefit.icon
+
+            return (
+              <div
+                key={benefit.title}
+                className={`group flex flex-col items-center text-center px-3 md:px-6 ${
+                  index !== 0
+                    ? "lg:border-l lg:border-[#EAE5DE]"
+                    : ""
+                }`}
+              >
+
+                {/* Pictograma */}
+                <div className="mb-4 md:mb-5">
+
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1.3}
+                    className="w-8 h-8 md:w-10 md:h-10 text-[#242424] group-hover:text-[#C8732D] transition-colors duration-300"
+                  />
+
+                </div>
+
+                {/* Titlu */}
+                <h3 className="text-[13px] sm:text-[15px] lg:text-base font-medium tracking-tight">
+                  {benefit.title}
+                </h3>
+
+                {/* Descriere */}
+                <p className="mt-2 text-[11px] sm:text-xs lg:text-sm text-neutral-500 leading-relaxed">
+                  {benefit.description}
+                </p>
+
+              </div>
+            )
+          })}
+
         </div>
 
       </div>
+
     </section>
   )
 }

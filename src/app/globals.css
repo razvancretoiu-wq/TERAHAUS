@@ -1,44 +1,252 @@
+
 @import "tailwindcss";
 
-/* Reset de bază */
+/* ========================================
+   TERAHAUS — DESIGN SYSTEM
+======================================== */
+
+:root {
+  --background: #F8F7F4;
+  --foreground: #242424;
+
+  --brand-primary: #C8732D;
+  --brand-hover: #A65A25;
+
+  --color-ivory: #F8F7F4;
+  --color-sand: #EAE5DE;
+  --color-charcoal: #242424;
+  --color-white: #FFFFFF;
+
+  --text-secondary: #737373;
+  --border-color: #DEDAD4;
+
+  --header-mobile: 68px;
+  --header-desktop: 84px;
+
+  --container-width: 1440px;
+
+  color-scheme: light;
+}
+
+/* ========================================
+   TAILWIND THEME
+======================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-playfair);
+}
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
 * {
   box-sizing: border-box;
 }
 
-html, body {
+html {
   margin: 0;
   padding: 0;
-  background-color: #ffffff;
-  color: #171717;
-  font-family: inherit;
+  scroll-behavior: smooth;
+  background-color: var(--background);
 }
 
-/* Eliminăm complet dark mode automat */
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+body {
+  margin: 0;
+  padding: 0;
+
+  background-color: var(--background);
+  color: var(--foreground);
+
+  font-family: var(--font-poppins), Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  text-rendering: optimizeLegibility;
 }
 
-/* Font helpers */
-:root {
-  --font-inter: ui-sans-serif;
-  --font-playfair: ui-serif;
-}
+/* ========================================
+   TYPOGRAPHY
+======================================== */
 
 .font-sans {
-  font-family: var(--font-inter);
+  font-family: var(--font-poppins), Arial, sans-serif;
 }
 
-.font-serif {
-  font-family: var(--font-playfair);
-}
-
-/* Elimină orice spațiu ciudat sus */
-#__next {
-  margin: 0;
-  padding: 0;
-}
+.font-serif,
 .heading-serif {
-  font-family: var(--font-playfair);
+  font-family: var(--font-playfair), Georgia, serif;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* ========================================
+   TEXT SELECTION
+======================================== */
+
+::selection {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F7F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8B2AA;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8C857C;
+}
+
+/* ========================================
+   INTERACTIVE ELEMENTS
+======================================== */
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TERAHAUS UTILITIES
+======================================== */
+
+.tera-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.tera-section {
+  padding-block: 64px;
+}
+
+.tera-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-hover);
+}
+
+.tera-eyebrow::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--brand-primary);
+}
+
+.tera-heading {
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.tera-image {
+  overflow: hidden;
+}
+
+.tera-image img {
+  transition: transform 700ms ease-out;
+}
+
+@media (hover: hover) {
+  .tera-image:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (min-width: 640px) {
+  .tera-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tera-container {
+    padding-inline: 64px;
+  }
+
+  .tera-section {
+    padding-block: 96px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tera-container {
+    padding-inline: 80px;
+  }
+
+  .tera-section {
+    padding-block: 112px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
