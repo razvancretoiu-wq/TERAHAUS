@@ -667,19 +667,31 @@ export const products: Product[] = [
     ],
   },
 
-  {
-    title: "Riflaj WPC – Light Gray",
+   {
+    title: "Riflaj WPC - Light Grey",
     slug: "riflaj-wpc-light-gray",
     category: "riflaje-exterior",
     active: true,
-    image: "/p7.jpg",
-    images: ["/p7.jpg", "/p7-2.jpg"],
+    image: "/images/products/riflaje-exterior/light-gray/01.webp",
+    images: [
+      "/images/products/riflaje-exterior/light-gray/01.webp",
+      "/images/products/riflaje-exterior/light-gray/02.webp",
+      "/images/products/riflaje-exterior/light-gray/03.webp",
+      "/images/products/riflaje-exterior/light-gray/04.webp",
+    ],
     short:
-      "Riflaj WPC premium, prima generație, potrivit pentru placarea pereților, tavanelor și gardurilor la exterior.",
+      "Riflajul WPC Light Grey se remarcă prin nuanța luminoasă de gri deschis și textura inspirată de lemnul natural. Finisajul discret și elegant completează armonios arhitectura contemporană, fiind ideal pentru proiectele minimaliste și amenajările exterioare moderne. Profilul tridimensional adaugă profunzime și ritm vizual suprafețelor, integrându-se natural în combinație cu albul, antracitul, betonul și piatra naturală. O soluție versatilă, estetică și funcțională pentru fațade, garduri și placări exterioare, cu întreținere redusă.",
     features: [
-      "Dimensiuni: 2900 × 220 × 26 mm",
-      "Textură premium",
-      "Rezistență UV",
+      "Material: WPC – Generația I",
+      "Culoare: Light Grey",
+      "Dimensiune: 2900 × 220 × 26 mm",
+      "Lățime totală: 220 mm",
+      "Lățime utilă: 200 mm",
+      "Grosime: 26 mm",
+      "Finisaj cu aspect natural de lemn",
+      "Rezistență la umiditate și intemperii",
+      "Întreținere redusă",
+      "Utilizare: fațade, garduri, pereți și tavane exterioare",
     ],
   },
 
