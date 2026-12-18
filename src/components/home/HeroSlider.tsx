@@ -111,7 +111,7 @@ export default function HeroSlider() {
             <span className="w-8 md:w-12 h-px bg-[#C8732D]" />
 
             <span className="text-[9px] sm:text-[11px] md:text-xs font-medium uppercase tracking-[0.22em] text-white/85">
-              Materiale · Design · Arhitectură
+              DURABIL · FUNCȚIONAL · ESTETIC · NATURAL
             </span>
           </motion.div>
 
