@@ -366,7 +366,7 @@ export default function Header() {
               <Link
                 href="/"
                 onClick={closeMenus}
-                className="text-[30px] font-medium tracking-tight py-4 border-b border-neutral-200"
+                className="text-[18px] font-medium tracking-tight py-3 border-b border-neutral-200"
               >
                 Acasă
               </Link>
@@ -378,7 +378,7 @@ export default function Header() {
                 onClick={() =>
                   setMobileCollections(!mobileCollections)
                 }
-                className="flex items-center justify-between text-[30px] font-medium tracking-tight py-4 border-b border-neutral-200 text-left"
+                className="flex items-center justify-between text-[18px] font-medium tracking-tight py-3 border-b border-neutral-200 text-left"
               >
                 Colecții
 
@@ -445,7 +445,7 @@ export default function Header() {
               <Link
                 href="/despre"
                 onClick={closeMenus}
-                className="text-[30px] font-medium tracking-tight py-4 border-b border-neutral-200"
+                className="text-[18px] font-medium tracking-tight py-3 border-b border-neutral-200"
               >
                 Despre noi
               </Link>
@@ -453,7 +453,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={closeMenus}
-                className="text-[30px] font-medium tracking-tight py-4 border-b border-neutral-200"
+                className="text-[18px] font-medium tracking-tight py-3 border-b border-neutral-200"
               >
                 Contact
               </Link>

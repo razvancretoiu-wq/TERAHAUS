@@ -68,7 +68,7 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 text-[10px] md:text-xs uppercase tracking-[0.2em] text-white/55">
-              Materiale · Design · Arhitectură
+              DURABIL · FUNCȚIONAL · ESTETIC · NATURAL
             </p>
 
           </div>

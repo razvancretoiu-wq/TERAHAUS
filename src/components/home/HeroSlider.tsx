@@ -121,11 +121,7 @@ export default function HeroSlider() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-[42px] sm:text-[54px] md:text-[64px] lg:text-[76px] xl:text-[86px] font-medium leading-[1.08] tracking-[-0.045em] mb-9 md:mb-10"
-          >
-            Arhitectura începe
-            <br />
-            cu detaliile.
-          </motion.h1>
+          >Solu&#539;ii premium pentru interior &#537;i exterior.</motion.h1>
 
           {/* Butoane */}
           <motion.div
