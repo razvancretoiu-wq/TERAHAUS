@@ -579,19 +579,32 @@ export const products: Product[] = [
     ],
   },
 
-  {
-    title: "Riflaj WPC Coextrudat – Blue Gray",
+    {
+    title: "Riflaj WPC Coextrudat - Silver Grey",
     slug: "riflaj-wpc-coextrudat-blue-gray",
     category: "riflaje-exterior",
     active: true,
-    image: "/p5.jpg",
-    images: ["/p5.jpg", "/p5-2.jpg"],
+    image: "/images/products/riflaje-exterior/blue-gray/01.webp",
+    images: [
+      "/images/products/riflaje-exterior/blue-gray/01.webp",
+      "/images/products/riflaje-exterior/blue-gray/02.webp",
+      "/images/products/riflaje-exterior/blue-gray/03.webp",
+      "/images/products/riflaje-exterior/blue-gray/04.webp",
+    ],
     short:
-      "Riflaj WPC premium, coextrudat, generația a II-a, potrivit pentru placarea pereților, tavanelor și gardurilor la exterior.",
+      "Riflajul WPC coextrudat de generația a II-a Silver Grey aduce un plus de rafinament arhitecturii contemporane prin nuanța sa elegantă de gri argintiu și textura inspirată de lemnul natural. Finisajul versatil se integrează armonios în proiectele moderne și minimaliste, în combinație cu betonul, sticla, metalul sau piatra naturală. Profilul tridimensional conferă profunzime suprafețelor, iar stratul protector coextrudat contribuie la rezistența materialului la radiațiile UV, umiditate și intemperii. O soluție premium pentru fațade, garduri și placări exterioare, cu întreținere redusă.",
     features: [
-      "Dimensiuni: 2900 × 220 × 26 mm",
-      "Textură premium",
-      "Rezistență UV",
+      "Material: WPC coextrudat – Generația II",
+      "Culoare: Silver Grey",
+      "Dimensiune: 2900 × 220 × 26 mm",
+      "Lățime totală: 220 mm",
+      "Lățime utilă: 200 mm",
+      "Grosime: 26 mm",
+      "Finisaj cu aspect natural de lemn",
+      "Rezistență la radiațiile UV",
+      "Rezistență la umiditate și intemperii",
+      "Întreținere redusă",
+      "Utilizare: fațade, garduri, pereți și tavane exterioare",
     ],
   },
 
