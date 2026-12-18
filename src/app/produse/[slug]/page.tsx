@@ -27,7 +27,8 @@ const categoryLabel: Record<string, string> = {
 function getPresentation(product: (typeof products)[number], images: string[]) {
   if (product.category !== "riflaje-exterior" || images.length < 4) return undefined
   if (!product.image.startsWith("/images/products/riflaje-exterior/")) return undefined
-  if (!product.features.some((feature) => feature === "Material: WPC coextrudat – Generația II")) return undefined
+  const material = product.features.find((feature) => feature.startsWith("Material:"))?.slice("Material:".length).trim()
+  if (!material || !/^WPC\b/i.test(material)) return undefined
 
   const variants = product.features.flatMap((feature) => {
     const match = feature.match(/^Dimensiun(?:e|i):\s*(\d+)\s*[×x*]\s*(\d+)\s*[×x*]\s*(\d+)\s*mm$/i)
@@ -38,6 +39,7 @@ function getPresentation(product: (typeof products)[number], images: string[]) {
   if (!first || !usefulWidthMatch || variants.some((variant) => variant.width !== first.width || variant.thickness !== first.thickness)) return undefined
 
   return {
+    material,
     lengths: Array.from(new Set(variants.map((variant) => variant.length))),
     width: first.width,
     usefulWidth: Number(usefulWidthMatch[1]),
@@ -200,7 +202,7 @@ export default async function ProductPage({
 
             {product.short && (
               <p className="mt-5 text-sm md:text-base leading-relaxed text-neutral-600">
-                {presentation ? "Finisaj inspirat de lemnul natural. WPC coextrudat de generația a II-a pentru arhitectură contemporană." : product.short}
+                {presentation ? `Finisaj inspirat de lemnul natural. ${presentation.material} pentru arhitectură contemporană.` : product.short}
               </p>
             )}
 
@@ -451,7 +453,7 @@ export default async function ProductPage({
               <section className="bg-[#EAE5DE] p-6 md:p-12">
                 <h2 className="text-2xl md:text-4xl font-medium tracking-tight mb-6">Specificații tehnice</h2>
                 <dl>
-                  {[["Material", "WPC coextrudat – Generația II"], ["Lungimi disponibile", presentation.lengths.join(" / ") + " mm"], ["Lungime selectată", `${length} mm`], ["Lățime totală", `${presentation.width} mm`], ["Lățime utilă", `${presentation.usefulWidth} mm`], ["Grosime", `${presentation.thickness} mm`]].map(([label, value]) => (
+                  {[["Material", presentation.material], ["Lungimi disponibile", presentation.lengths.join(" / ") + " mm"], ["Lungime selectată", `${length} mm`], ["Lățime totală", `${presentation.width} mm`], ["Lățime utilă", `${presentation.usefulWidth} mm`], ["Grosime", `${presentation.thickness} mm`]].map(([label, value]) => (
                     <div key={label} className="grid grid-cols-2 gap-4 border-b border-[#DEDAD4] py-4 text-sm">
                       <dt className="text-neutral-600">{label}</dt><dd className="font-medium text-right">{value}</dd>
                     </div>
