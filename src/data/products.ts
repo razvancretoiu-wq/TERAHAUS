@@ -488,7 +488,36 @@ export const products: Product[] = [
       "Montaj rapid",
     ],
   },
-
+  {
+    title: "Riflaj WPC Coextrudat - Dark Walnut",
+    slug: "riflaj-wpc-coextrudat-dark-walnut",
+    category: "riflaje-exterior",
+    active: true,
+    image: "/images/products/riflaje-exterior/dark-walnut/01.webp",
+    images: [
+      "/images/products/riflaje-exterior/dark-walnut/01.webp",
+      "/images/products/riflaje-exterior/dark-walnut/02.webp",
+      "/images/products/riflaje-exterior/dark-walnut/03.webp",
+      "/images/products/riflaje-exterior/dark-walnut/04.webp",
+    ],
+    badge: "Nou",
+    short:
+      "Riflajul WPC coextrudat de generația a II-a Dark Walnut se remarcă prin nuanța profundă de nuc închis și textura rafinată, inspirată de lemnul natural. Tonurile calde și elegante oferă personalitate proiectelor arhitecturale contemporane, integrându-se armonios în combinație cu piatra naturală, betonul, sticla și elementele metalice. Profilul tridimensional accentuează profunzimea suprafețelor și creează un joc natural de lumini și umbre. Stratul protector coextrudat contribuie la rezistența materialului la radiațiile UV, umiditate și intemperii, fiind o soluție premium pentru amenajări exterioare durabile, estetice și cu întreținere redusă.",
+    features: [
+      "Material: WPC coextrudat – Generația II",
+      "Culoare: Dark Walnut",
+      "Dimensiune: 2800 × 220 × 26 mm",
+      "Dimensiune: 2000 × 220 × 26 mm",
+      "Lățime totală: 220 mm",
+      "Lățime utilă: 200 mm",
+      "Grosime: 26 mm",
+      "Finisaj cu aspect natural de lemn",
+      "Rezistență la radiațiile UV",
+      "Rezistență la umiditate și intemperii",
+      "Întreținere redusă",
+      "Utilizare: fațade, garduri, pereți și tavane exterioare",
+    ],
+  },
     {
     title: "Riflaj WPC Coextrudat - Carbon Black",
     slug: "riflaj-wpc-coextrudat-negru",
