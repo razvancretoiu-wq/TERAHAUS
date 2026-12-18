@@ -25,10 +25,11 @@ const categoryLabel: Record<string, string> = {
 
 // Prezentare premium generată din datele produsului.
 function getPresentation(product: (typeof products)[number], images: string[]) {
-  if (product.category !== "riflaje-exterior" || images.length < 4) return undefined
-  if (!product.image.startsWith("/images/products/riflaje-exterior/")) return undefined
+  const isInterior = product.category === "riflaje-interior"
+  if ((!isInterior && product.category !== "riflaje-exterior") || images.length < 4) return undefined
+  if (!product.image.startsWith(`/images/products/${product.category}/`)) return undefined
   const material = product.features.find((feature) => feature.startsWith("Material:"))?.slice("Material:".length).trim()
-  if (!material || !/^WPC\b/i.test(material)) return undefined
+  if (!material || !(isInterior ? /^PVC\b/i : /^WPC\b/i).test(material)) return undefined
 
   const variants = product.features.flatMap((feature) => {
     const match = feature.match(/^Dimensiun(?:e|i):\s*(\d+)\s*[×x*]\s*(\d+)\s*[×x*]\s*(\d+)\s*mm$/i)
@@ -36,13 +37,14 @@ function getPresentation(product: (typeof products)[number], images: string[]) {
   })
   const first = variants[0]
   const usefulWidthMatch = product.features.find((feature) => feature.startsWith("Lățime utilă:"))?.match(/(\d+)\s*mm/)
-  if (!first || !usefulWidthMatch || variants.some((variant) => variant.width !== first.width || variant.thickness !== first.thickness)) return undefined
+  if (!first || variants.some((variant) => variant.width !== first.width || variant.thickness !== first.thickness)) return undefined
 
   return {
     material,
     lengths: Array.from(new Set(variants.map((variant) => variant.length))),
     width: first.width,
-    usefulWidth: Number(usefulWidthMatch[1]),
+    usefulWidth: usefulWidthMatch ? Number(usefulWidthMatch[1]) : undefined,
+    benefits: product.features.filter((feature) => !/^(Material|Dimensiune|Dimensiuni|Lățime totală|Lățime utilă|Grosime):/i.test(feature)),
     thickness: first.thickness,
     detail: images[1],
     renders: images.slice(2),
@@ -428,7 +430,7 @@ export default async function ProductPage({
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-[0.18em] text-[#A65A25] mb-4">01 — Material și textură</p>
-                  <h2 className="text-3xl md:text-5xl font-medium tracking-tight leading-tight">Frumusețea lemnului. Avantajele WPC.</h2>
+                  <h2 className="text-3xl md:text-5xl font-medium tracking-tight leading-tight">{product.category === "riflaje-interior" ? "Eleganța lemnului. Avantajele PVC." : "Frumusețea lemnului. Avantajele WPC."}</h2>
                   <p className="mt-6 text-sm md:text-base leading-relaxed text-neutral-600">{presentation.description}</p>
                 </div>
               </section>
@@ -453,12 +455,25 @@ export default async function ProductPage({
               <section className="bg-[#EAE5DE] p-6 md:p-12">
                 <h2 className="text-2xl md:text-4xl font-medium tracking-tight mb-6">Specificații tehnice</h2>
                 <dl>
-                  {[["Material", presentation.material], ["Lungimi disponibile", presentation.lengths.join(" / ") + " mm"], ["Lungime selectată", `${length} mm`], ["Lățime totală", `${presentation.width} mm`], ["Lățime utilă", `${presentation.usefulWidth} mm`], ["Grosime", `${presentation.thickness} mm`]].map(([label, value]) => (
+                  {[["Material", presentation.material], ["Lungimi disponibile", presentation.lengths.join(" / ") + " mm"], ["Lungime selectată", `${length} mm`], ["Lățime totală", `${presentation.width} mm`], ...(presentation.usefulWidth !== undefined ? [["Lățime utilă", `${presentation.usefulWidth} mm`]] : []), ["Grosime", `${presentation.thickness} mm`]].map(([label, value]) => (
                     <div key={label} className="grid grid-cols-2 gap-4 border-b border-[#DEDAD4] py-4 text-sm">
                       <dt className="text-neutral-600">{label}</dt><dd className="font-medium text-right">{value}</dd>
                     </div>
                   ))}
                 </dl>
+                {presentation.benefits.length > 0 && (
+                  <div className="mt-8">
+                    <h3 className="text-xl md:text-2xl font-medium mb-4">Avantaje și caracteristici</h3>
+                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                      {presentation.benefits.map((feature, index) => (
+                        <li key={`${feature}-${index}`} className="flex items-start gap-3 border-b border-[#DEDAD4] py-3.5 text-sm leading-relaxed">
+                          <Check size={16} className="mt-0.5 shrink-0 text-[#A65A25]" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </section>
             </ProductReveal>
           </div>

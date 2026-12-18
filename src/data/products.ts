@@ -378,20 +378,35 @@ export const products: Product[] = [
   },
     // RIFLAJE INTERIOR
 
-  {
-    title: "Riflaj WPC Premium – Stejar Noir",
-    slug: "riflaj-wpc-stejar-noir",
+    {
+    title: "Riflaj PVC - Stejar Noir",
+    slug: "riflaj-pvc-stejar-noir",
     category: "riflaje-interior",
     active: true,
-    image: "/p1.jpg",
-    images: ["/p1.jpg", "/p1-2.jpg"],
-    badge: "Popular",
+    image: "/images/products/riflaje-interior/stejar-noir/01.webp",
+    images: [
+      "/images/products/riflaje-interior/stejar-noir/01.webp",
+      "/images/products/riflaje-interior/stejar-noir/02.webp",
+      "/images/products/riflaje-interior/stejar-noir/03.webp",
+      "/images/products/riflaje-interior/stejar-noir/04.webp",
+    ],
     short:
-      "Riflaj WPC premium, cu finisaj elegant Stejar Noir, potrivit pentru placarea pereților și tavanelor la interior.",
+      "Riflajul PVC Stejar Noir îmbină eleganța texturii naturale de stejar cu profunzimea contrastelor negre, oferind un finisaj sofisticat pentru amenajările interioare contemporane. Profilul tridimensional adaugă personalitate și ritm vizual suprafețelor, transformând pereții simpli în elemente decorative de impact. Materialul PVC oferă rezistență la umiditate, greutate redusă și întreținere ușoară, reprezentând o soluție practică și estetică pentru livinguri, dormitoare, holuri, birouri și spații comerciale.",
     features: [
-      "Dimensiuni: 2900 × 168 × 24 mm",
-      "Întreținere ușoară",
-      "Montaj rapid",
+      "Material: PVC",
+      "Culoare: Stejar Noir",
+      "Dimensiune: 2900 × 168 × 24 mm",
+      "Lățime totală: 168 mm",
+      "Grosime: 24 mm",
+      "Finisaj decorativ cu aspect natural de lemn",
+      "Profil tridimensional cu lamele decorative",
+      "Rezistență la umiditate",
+      "Greutate redusă",
+      "Montaj simplu și rapid",
+      "Curățare și întreținere ușoară",
+      "Nu necesită vopsire sau lăcuire periodică",
+      "Potrivit pentru spații rezidențiale și comerciale",
+      "Utilizare: pereți, tavane și placări decorative interioare",
     ],
   },
 
