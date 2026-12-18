@@ -637,19 +637,33 @@ export const products: Product[] = [
     ],
   },
 
-  {
-    title: "Riflaj WPC – Coffee Brown",
+   {
+    title: "Riflaj WPC - Coffee Brown",
     slug: "riflaj-wpc-coffee-brown",
     category: "riflaje-exterior",
     active: true,
-    image: "/p6.jpg",
-    images: ["/p6.jpg", "/p6-2.jpg"],
+    image: "/images/products/riflaje-exterior/coffee-brown/01.webp",
+    images: [
+      "/images/products/riflaje-exterior/coffee-brown/01.webp",
+      "/images/products/riflaje-exterior/coffee-brown/02.webp",
+      "/images/products/riflaje-exterior/coffee-brown/03.webp",
+      "/images/products/riflaje-exterior/coffee-brown/04.webp",
+    ],
     short:
-      "Riflaj WPC premium, prima generație, potrivit pentru placarea pereților, tavanelor și gardurilor la exterior.",
+      "Riflajul WPC Coffee Brown îmbină aspectul natural al lemnului cu funcționalitatea materialelor compozite moderne. Nuanța caldă de maro cafea oferă eleganță și personalitate amenajărilor exterioare, integrându-se armonios în proiectele arhitecturale moderne și tradiționale. Profilul tridimensional creează un joc natural de lumini și umbre, evidențiind textura și profunzimea suprafețelor. O soluție estetică și practică pentru placarea fațadelor, gardurilor, pereților și tavanelor exterioare, cu întreținere redusă.",
     features: [
-      "Dimensiuni: 2900 × 220 × 26 mm",
-      "Textură premium",
-      "Rezistență UV",
+      "Material: WPC – Generația I",
+      "Culoare: Coffee Brown",
+      "Dimensiune: 2900 × 220 × 26 mm",
+      "Dimensiune: 2800 × 220 × 26 mm",
+      "Dimensiune: 2000 × 220 × 26 mm",
+      "Lățime totală: 220 mm",
+      "Lățime utilă: 200 mm",
+      "Grosime: 26 mm",
+      "Finisaj cu aspect natural de lemn",
+      "Rezistență la umiditate și intemperii",
+      "Întreținere redusă",
+      "Utilizare: fațade, garduri, pereți și tavane exterioare",
     ],
   },
 
