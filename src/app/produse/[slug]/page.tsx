@@ -1,4 +1,3 @@
-
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -13,6 +12,7 @@ import {
 } from "lucide-react"
 import { products } from "@/data/products"
 import ProductGallery from "@/components/ProductGallery"
+import ProductReveal from "@/components/ProductReveal"
 
 const categoryLabel: Record<string, string> = {
   "panouri-decorative": "Panouri decorative",
@@ -23,7 +23,35 @@ const categoryLabel: Record<string, string> = {
   accesorii: "Accesorii",
 }
 
+// Prezentare premium generată din datele produsului.
+function getPresentation(product: (typeof products)[number], images: string[]) {
+  if (product.category !== "riflaje-exterior" || images.length < 4) return undefined
+  if (!product.image.startsWith("/images/products/riflaje-exterior/")) return undefined
+  if (!product.features.some((feature) => feature === "Material: WPC coextrudat – Generația II")) return undefined
+
+  const variants = product.features.flatMap((feature) => {
+    const match = feature.match(/^Dimensiun(?:e|i):\s*(\d+)\s*[×x*]\s*(\d+)\s*[×x*]\s*(\d+)\s*mm$/i)
+    return match ? [{ length: Number(match[1]), width: Number(match[2]), thickness: Number(match[3]) }] : []
+  })
+  const first = variants[0]
+  const usefulWidthMatch = product.features.find((feature) => feature.startsWith("Lățime utilă:"))?.match(/(\d+)\s*mm/)
+  if (!first || !usefulWidthMatch || variants.some((variant) => variant.width !== first.width || variant.thickness !== first.thickness)) return undefined
+
+  return {
+    lengths: Array.from(new Set(variants.map((variant) => variant.length))),
+    width: first.width,
+    usefulWidth: Number(usefulWidthMatch[1]),
+    thickness: first.thickness,
+    detail: images[1],
+    renders: images.slice(2),
+    description: product.slug === "riflaj-wpc-coextrudat-walnut-color"
+      ? "Finisajul Walnut Color, inspirat de lemnul de nuc, aduce căldură și profunzime suprafețelor exterioare. Profilul tridimensional creează un joc de lumini și umbre, iar stratul protector coextrudat contribuie la rezistența la UV, umiditate și intemperii. Potrivit pentru fațade, garduri, pereți și tavane exterioare, materialul oferă un aspect contemporan cu întreținere redusă. Alege lungimea potrivită proiectului tău."
+      : product.short,
+  }
+}
+
 type PageProps = {
+  searchParams?: Promise<{ lungime?: string }>
   params: Promise<{ slug: string }>
 }
 
@@ -57,6 +85,7 @@ export async function generateMetadata({
 
 export default async function ProductPage({
   params,
+  searchParams,
 }: PageProps) {
   const { slug } = await params
 
@@ -91,9 +120,14 @@ export default async function ProductPage({
   const currentCategoryLabel =
     categoryLabel[product.category] ?? product.category
 
+  const presentation = getPresentation(product, productImages)
+  const query = await searchParams
+  const requestedLength = Number(query?.lungime)
+  const length = presentation?.lengths.includes(requestedLength) ? requestedLength : presentation?.lengths[0]
+  const dimensions = presentation && length ? `${length} × ${presentation.width} × ${presentation.thickness} mm` : undefined
   const whatsappUrl =
     `https://wa.me/40727608654?text=${encodeURIComponent(
-      `Bună! Aș dori o ofertă pentru produsul ${product.title}.`
+      `Bună! Aș dori o ofertă pentru produsul ${product.title}${dimensions ? `, dimensiunea ${dimensions}` : ""}.`
     )}`
 
   return (
@@ -166,7 +200,7 @@ export default async function ProductPage({
 
             {product.short && (
               <p className="mt-5 text-sm md:text-base leading-relaxed text-neutral-600">
-                {product.short}
+                {presentation ? "Finisaj inspirat de lemnul natural. WPC coextrudat de generația a II-a pentru arhitectură contemporană." : product.short}
               </p>
             )}
 
@@ -221,6 +255,20 @@ export default async function ProductPage({
               </div>
             )}
 
+            {presentation && (
+              <section className="mt-7 border-t border-[#DEDAD4] pt-6">
+                <h2 className="text-sm font-medium mb-3">Alege dimensiunea</h2>
+                <div className="flex flex-wrap gap-2">
+                  {presentation.lengths.map((option) => (
+                    <Link key={option} scroll={false} href={`/produse/${product.slug}?lungime=${option}`}
+                      aria-current={length === option ? "true" : undefined}
+                      className={`border px-4 py-3 text-xs transition-colors ${length === option ? "bg-[#242424] text-white border-[#242424]" : "border-[#DEDAD4] hover:border-[#242424]"}`}>
+                      {option} × {presentation.width} × {presentation.thickness} mm
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
             {/* Butoane oferta */}
             <div className="mt-8 flex flex-col gap-3">
 
@@ -284,7 +332,7 @@ export default async function ProductPage({
             </div>
 
             {/* Caracteristici tehnice */}
-            {product.features?.length > 0 && (
+            {!presentation && product.features?.length > 0 && (
               <section className="mt-9 border-t border-[#DEDAD4] pt-7">
 
                 <h2 className="text-xl md:text-2xl font-medium tracking-tight">
@@ -369,6 +417,50 @@ export default async function ProductPage({
 
         </div>
 
+        {presentation && (
+          <div className="mt-16 md:mt-24 space-y-16 md:space-y-24">
+            <ProductReveal>
+              <section className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+                <div className="relative aspect-square bg-white overflow-hidden">
+                  <Image src={presentation.detail} alt={`${product.title} – detaliu`} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-contain" />
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#A65A25] mb-4">01 — Material și textură</p>
+                  <h2 className="text-3xl md:text-5xl font-medium tracking-tight leading-tight">Frumusețea lemnului. Avantajele WPC.</h2>
+                  <p className="mt-6 text-sm md:text-base leading-relaxed text-neutral-600">{presentation.description}</p>
+                </div>
+              </section>
+            </ProductReveal>
+            <section>
+              <ProductReveal>
+                <p className="text-xs uppercase tracking-[0.18em] text-[#A65A25] mb-4">02 — Inspirație</p>
+                <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-8">Imaginează-ți posibilitățile.</h2>
+              </ProductReveal>
+              <div className="space-y-8 md:space-y-12">
+                {presentation.renders.map((src, index) => (
+                  <ProductReveal key={src}>
+                    <div className="relative aspect-[4/3] md:aspect-[16/9] bg-[#EAE5DE] overflow-hidden">
+                      <Image src={src} alt={`${product.title} – randare ${index + 1}`} fill sizes="100vw" className="object-contain" />
+                    </div>
+                    <p className="mt-3 text-xs text-neutral-500">Randare de inspirație {String(index + 1).padStart(2, "0")}</p>
+                  </ProductReveal>
+                ))}
+              </div>
+            </section>
+            <ProductReveal>
+              <section className="bg-[#EAE5DE] p-6 md:p-12">
+                <h2 className="text-2xl md:text-4xl font-medium tracking-tight mb-6">Specificații tehnice</h2>
+                <dl>
+                  {[["Material", "WPC coextrudat – Generația II"], ["Lungimi disponibile", presentation.lengths.join(" / ") + " mm"], ["Lungime selectată", `${length} mm`], ["Lățime totală", `${presentation.width} mm`], ["Lățime utilă", `${presentation.usefulWidth} mm`], ["Grosime", `${presentation.thickness} mm`]].map(([label, value]) => (
+                    <div key={label} className="grid grid-cols-2 gap-4 border-b border-[#DEDAD4] py-4 text-sm">
+                      <dt className="text-neutral-600">{label}</dt><dd className="font-medium text-right">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            </ProductReveal>
+          </div>
+        )}
         {/* Produse similare */}
         {related.length > 0 && (
           <section className="mt-16 md:mt-24 lg:mt-28 border-t border-[#DEDAD4] pt-12 md:pt-16">
