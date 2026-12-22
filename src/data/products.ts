@@ -482,10 +482,11 @@ export const products: Product[] = [
     category: "riflaje-interior",
     active: true,
     image: "/images/products/riflaje-interior/tesatura/01.webp",
-    images: [
+        images: [
       "/images/products/riflaje-interior/tesatura/01.webp",
       "/images/products/riflaje-interior/tesatura/02.webp",
       "/images/products/riflaje-interior/tesatura/03.webp",
+      "/images/products/riflaje-interior/tesatura/04.webp",
     ],
     badge: "Nou",
     short:
