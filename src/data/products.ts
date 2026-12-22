@@ -1003,7 +1003,6 @@ export const products: Product[] = [
       "Material: WPC – Generația I",
       "Culoare: Coffee Brown",
       "Dimensiune: 2900 × 220 × 26 mm",
-      "Dimensiune: 2800 × 220 × 26 mm",
       "Dimensiune: 2000 × 220 × 26 mm",
       "Lățime totală: 220 mm",
       "Lățime utilă: 200 mm",
