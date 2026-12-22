@@ -378,6 +378,39 @@ export const products: Product[] = [
   },
     // RIFLAJE INTERIOR
 
+  {
+    title: "Panou Riflaj Interior - Nuc Noir",
+    slug: "panou-riflaj-interior-nuc-noir",
+    category: "riflaje-interior",
+    active: true,
+    image: "/images/products/riflaje-interior/nuc-noir/01.webp",
+    images: [
+      "/images/products/riflaje-interior/nuc-noir/01.webp",
+      "/images/products/riflaje-interior/nuc-noir/02.webp",
+      "/images/products/riflaje-interior/nuc-noir/03.webp",
+      "/images/products/riflaje-interior/nuc-noir/04.webp",
+    ],
+    badge: "Nou",
+    short:
+      "Panoul Riflaj Interior Nuc Noir îmbină eleganța nuanțelor închise de nuc cu rafinamentul designului contemporan. Textura inspirată de lemnul natural și profilul tridimensional conferă profunzime, contrast și personalitate amenajărilor interioare. Ideal pentru livinguri, dormitoare, holuri și spații comerciale premium. Fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri, panoul îmbină estetica naturală cu funcționalitatea și întreținerea ușoară.",
+    features: [
+      "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
+      "Culoare: Nuc Noir",
+      "Dimensiune: 2900 × 200 × 14 mm",
+      "Lățime totală: 200 mm",
+      "Grosime: 14 mm",
+      "Finisaj decorativ cu aspect natural de lemn",
+      "Profil tridimensional cu lamele decorative",
+      "Rezistență la umiditate",
+      "Greutate redusă",
+      "Montaj simplu și rapid",
+      "Curățare și întreținere ușoară",
+      "Nu necesită vopsire sau lăcuire periodică",
+      "Potrivit pentru spații rezidențiale și comerciale",
+      "Utilizare: pereți, tavane și placări decorative interioare",
+    ],
+  },
     {
     title: "Panou Riflaj Interior - Stejar Noir",
     slug: "riflaj-pvc-stejar-noir",
