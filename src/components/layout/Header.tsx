@@ -166,7 +166,7 @@ export default function Header() {
                     : "hover:text-[#A65A25]"
                 }`}
               >
-                Colecții
+                Produse
 
                 <svg
                   width="12"
@@ -250,7 +250,7 @@ export default function Header() {
               <div className="flex items-center justify-between mb-6">
 
                 <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-500">
-                  Explorează colecțiile TERAHAUS
+                  Explorează produsele TERAHAUS
                 </p>
 
                 <Link
@@ -380,7 +380,7 @@ export default function Header() {
                 }
                 className="flex items-center justify-between text-[18px] font-medium tracking-tight py-3 border-b border-neutral-200 text-left"
               >
-                Colecții
+                Produse
 
                 <span className="text-2xl font-light">
                   {mobileCollections ? "−" : "+"}

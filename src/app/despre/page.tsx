@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "Despre noi | TERAHAUS",
   description:
-    "TERAHAUS – importator de riflaje WPC, deck WPC, piatră flexibilă și accesorii. Descoperă colecțiile noastre și depozitul din București.",
+    "TERAHAUS – importator de riflaje WPC, deck WPC, piatră flexibilă și accesorii. Vezi produsele noastre și depozitul din București.",
 }
 
 const whatsappUrl =
@@ -143,7 +143,7 @@ export default function AboutPage() {
                 href="/produse"
                 className="inline-flex items-center justify-between gap-8 bg-white text-[#242424] px-6 py-4 text-sm font-medium hover:bg-[#EAE5DE] transition-colors"
               >
-                Descoperă colecțiile
+                Vezi produsele
                 <ArrowUpRight size={18} />
               </Link>
 
@@ -329,7 +329,7 @@ export default function AboutPage() {
                 <span className="w-8 h-px bg-[#C8732D]" />
 
                 <span className="text-[11px] uppercase tracking-[0.18em] text-[#A65A25]">
-                  03 — Colecțiile noastre
+                  03 — Produsele noastre
                 </span>
 
               </div>

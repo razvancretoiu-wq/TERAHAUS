@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   title: "TERAHAUS | Riflaje, Deck WPC și Placări Premium",
 
   description:
-    "Descoperă colecțiile TERAHAUS de riflaje interior și exterior, deck WPC, piatră flexibilă și accesorii. Materiale premium pentru arhitectura contemporană.",
+    "Vezi produsele TERAHAUS de riflaje interior și exterior, deck WPC, piatră flexibilă și accesorii. Materiale premium pentru arhitectura contemporană.",
 
   metadataBase: new URL("https://www.terahaus.ro"),
 }

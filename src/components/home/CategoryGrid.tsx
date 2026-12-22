@@ -81,7 +81,7 @@ export default function CategoryGrid() {
               />
 
               <span className="text-[10px] md:text-xs font-medium uppercase tracking-[0.2em] text-[#A65A25]">
-                01 — Colecții TERAHAUS
+                01 — Produse TERAHAUS
               </span>
 
             </div>

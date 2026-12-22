@@ -157,7 +157,7 @@ export default async function ProductPage({
             href="/produse"
             className="hover:text-[#A65A25]"
           >
-            Colecții
+            Produse
           </Link>
 
           <ChevronRight size={12} />
@@ -213,7 +213,7 @@ export default async function ProductPage({
               <div className="mt-7 border-t border-[#DEDAD4] pt-6">
 
                 <p className="text-[10px] uppercase tracking-[0.18em] text-neutral-500 mb-4">
-                  Descoperă colecția
+                  Descoperă gama
                 </p>
 
                 <div className="flex flex-wrap gap-2">
@@ -504,7 +504,7 @@ export default async function ProductPage({
                 href={`/produse?cat=${product.category}`}
                 className="inline-flex items-center gap-5 text-sm border-b border-[#242424] pb-2 self-start md:self-auto hover:text-[#A65A25]"
               >
-                Vezi colecția
+                Vezi categoria
                 <ArrowUpRight size={17} />
               </Link>
 

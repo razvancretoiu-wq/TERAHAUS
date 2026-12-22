@@ -135,7 +135,7 @@ export default function HeroSlider() {
               href="/produse"
               className="group inline-flex items-center justify-between gap-8 bg-white text-[#242424] hover:bg-[#C8732D] hover:text-white transition-colors duration-300 px-6 md:px-8 py-4 text-sm font-medium"
             >
-              Descoperă colecțiile
+              Vezi produsele
 
               <span className="text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                 ↗

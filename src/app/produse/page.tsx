@@ -11,7 +11,7 @@ const categories = [
     shortLabel: "Toate",
     href: "/produse",
     description:
-      "Descoperă colecțiile TERAHAUS. Materiale contemporane pentru amenajări interioare și exterioare.",
+      "Vezi produsele TERAHAUS. Materiale contemporane pentru amenajări interioare și exterioare.",
   },
   {
     key: "riflaje-exterior",
@@ -137,7 +137,7 @@ export default async function ProdusePage({
             href="/produse"
             className="hover:text-[#A65A25] transition-colors"
           >
-            Colecții
+            Produse
           </Link>
 
           {active && (
@@ -158,14 +158,14 @@ export default async function ProdusePage({
               <span className="w-8 h-px bg-[#C8732D]" />
 
               <span className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#A65A25] font-medium">
-                Colecții TERAHAUS
+                Produse TERAHAUS
               </span>
             </div>
 
             <h1 className="text-[36px] sm:text-[48px] lg:text-[68px] font-medium tracking-[-0.045em] leading-[1.08]">
               {active
                 ? activeCategory.label
-                : "Descoperă colecțiile"}
+                : "Vezi produsele"}
               .
             </h1>
 

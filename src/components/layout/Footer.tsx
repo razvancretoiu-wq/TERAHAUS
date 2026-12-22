@@ -94,7 +94,7 @@ export default function Footer() {
           <div>
 
             <h3 className="text-sm md:text-base font-medium mb-6">
-              Colecții
+              Produse
             </h3>
 
             <ul className="space-y-3.5">

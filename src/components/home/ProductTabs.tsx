@@ -25,7 +25,7 @@ export default function ProductTabs() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div>
-            <p className="text-sm text-gray-500">Colecții</p>
+            <p className="text-sm text-gray-500">Produse</p>
             <h2 className="text-3xl font-semibold tracking-tight">
               Produse recomandate
             </h2>

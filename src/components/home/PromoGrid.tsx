@@ -66,7 +66,7 @@ export default function PromoGrid() {
 
                 <div className="mt-4 inline-flex items-center gap-2 text-white text-sm">
                   <span className="underline underline-offset-4 decoration-white/40 group-hover:decoration-white/80 transition">
-                    Descoperă colecția
+                    Descoperă gama
                   </span>
                   <span className="transition-transform duration-300 group-hover:translate-x-1">
                     →
