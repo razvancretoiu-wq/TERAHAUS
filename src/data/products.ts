@@ -477,6 +477,38 @@ export const products: Product[] = [
     ],
   },
   {
+    title: "Panou Riflaj Interior - Efect de Tesatura",
+    slug: "panou-riflaj-interior-efect-de-tesatura",
+    category: "riflaje-interior",
+    active: true,
+    image: "/images/products/riflaje-interior/tesatura/01.webp",
+    images: [
+      "/images/products/riflaje-interior/tesatura/01.webp",
+      "/images/products/riflaje-interior/tesatura/02.webp",
+      "/images/products/riflaje-interior/tesatura/03.webp",
+    ],
+    badge: "Nou",
+    short:
+      "Panoul Riflaj Interior Efect de Țesătură se remarcă prin textura sa rafinată, inspirată de materialele textile, oferind căldură, eleganță și personalitate amenajărilor interioare. Profilul tridimensional creează un joc subtil de lumini și umbre, fiind potrivit pentru livinguri, dormitoare, holuri și spații comerciale. Fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri, panoul îmbină estetica premium cu funcționalitatea, rezistența la umiditate și întreținerea ușoară.",
+    features: [
+      "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
+      "Finisaj: Efect de țesătură",
+      "Dimensiune: 2900 × 168 × 24 mm",
+      "Lățime totală: 168 mm",
+      "Grosime: 24 mm",
+      "Textură decorativă cu aspect textil",
+      "Profil tridimensional cu lamele decorative",
+      "Rezistență la umiditate",
+      "Greutate redusă",
+      "Montaj simplu și rapid",
+      "Curățare și întreținere ușoară",
+      "Nu necesită vopsire sau lăcuire periodică",
+      "Potrivit pentru spații rezidențiale și comerciale",
+      "Utilizare: pereți, tavane și placări decorative interioare",
+    ],
+  },
+  {
     title: "Panou Riflaj Interior - Sonoma Waves",
     slug: "riflaj-wpc-premium-sonoma-waves",
     category: "riflaje-interior",
@@ -517,27 +549,6 @@ export const products: Product[] = [
     ],
   },
 
-  {
-    title: "Panou Riflaj Interior - Sonoma Pin",
-    slug: "riflaj-wpc-premium-sonoma-pin",
-    category: "riflaje-interior",
-    active: true,
-    image: "/p27.jpg",
-    images: ["/p27.jpg"],
-    badge: "Nou",
-    short:
-      "Panou riflaj interior Sonoma Pin, cu aspect cald inspirat de lemnul natural, ideal pentru amenajarea pereților și tavanelor la interior. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
-    features: [
-      "Material: PVC",
-      "Compoziție: PVC, făină de calciu și polimeri",
-      "Dimensiuni: 2900 × 168 × 24 mm",
-      "Finisaj: Sonoma Pin",
-      "Utilizare: interior",
-      "Potrivit pentru pereți și tavane",
-      "Întreținere ușoară",
-      "Montaj rapid",
-    ],
-  },
 
   {
     title: "Panou Riflaj Interior - Stejar Waves",
