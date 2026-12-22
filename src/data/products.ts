@@ -379,7 +379,7 @@ export const products: Product[] = [
     // RIFLAJE INTERIOR
 
     {
-    title: "Riflaj PVC - Stejar Noir",
+    title: "Panou Riflaj Interior - Stejar Noir",
     slug: "riflaj-pvc-stejar-noir",
     category: "riflaje-interior",
     active: true,
@@ -391,9 +391,10 @@ export const products: Product[] = [
       "/images/products/riflaje-interior/stejar-noir/04.webp",
     ],
     short:
-      "Riflajul PVC Stejar Noir îmbină eleganța texturii naturale de stejar cu profunzimea contrastelor negre, oferind un finisaj sofisticat pentru amenajările interioare contemporane. Profilul tridimensional adaugă personalitate și ritm vizual suprafețelor, transformând pereții simpli în elemente decorative de impact. Materialul PVC oferă rezistență la umiditate, greutate redusă și întreținere ușoară, reprezentând o soluție practică și estetică pentru livinguri, dormitoare, holuri, birouri și spații comerciale.",
+      "Panoul riflaj interior Stejar Noir îmbină eleganța texturii naturale de stejar cu profunzimea contrastelor negre, oferind un finisaj sofisticat pentru amenajările interioare contemporane. Profilul tridimensional adaugă personalitate și ritm vizual suprafețelor, transformând pereții simpli în elemente decorative de impact. Materialul compozit oferă rezistență la umiditate, greutate redusă și întreținere ușoară, reprezentând o soluție practică și estetică pentru livinguri, dormitoare, holuri, birouri și spații comerciale. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
     features: [
       "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
       "Culoare: Stejar Noir",
       "Dimensiune: 2900 × 168 × 24 mm",
       "Lățime totală: 168 mm",
@@ -410,7 +411,7 @@ export const products: Product[] = [
     ],
   },
   {
-    title: "Riflaj PVC - Grey Noir",
+    title: "Panou Riflaj Interior - Grey Noir",
     slug: "riflaj-pvc-grey-noir",
     category: "riflaje-interior",
     active: true,
@@ -423,9 +424,10 @@ export const products: Product[] = [
     ],
     badge: "Nou",
     short:
-      "Riflajul PVC Grey Noir îmbină nuanțele elegante de gri cu accentele negre, oferind un finisaj modern și sofisticat pentru amenajările interioare. Textura inspirată de lemnul natural și profilul tridimensional creează profunzime și un joc armonios de lumini și umbre. Nuanța neutră se integrează cu ușurință în decorurile minimaliste, contemporane și industriale. Materialul PVC oferă rezistență la umiditate, greutate redusă și întreținere ușoară, fiind o soluție practică și estetică pentru livinguri, dormitoare, holuri, birouri și spații comerciale.",
+      "Panoul riflaj interior Grey Noir îmbină nuanțele elegante de gri cu accentele negre, oferind un finisaj modern și sofisticat pentru amenajările interioare. Textura inspirată de lemnul natural și profilul tridimensional creează profunzime și un joc armonios de lumini și umbre. Nuanța neutră se integrează cu ușurință în decorurile minimaliste, contemporane și industriale. Materialul compozit oferă rezistență la umiditate, greutate redusă și întreținere ușoară, fiind o soluție practică și estetică pentru livinguri, dormitoare, holuri, birouri și spații comerciale. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
     features: [
       "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
       "Culoare: Grey Noir",
       "Dimensiune: 2900 × 168 × 24 mm",
       "Lățime totală: 168 mm",
@@ -442,7 +444,7 @@ export const products: Product[] = [
     ],
   },
   {
-    title: "Riflaj PVC - Champagne Oak",
+    title: "Panou Riflaj Interior - Champagne Oak",
     slug: "riflaj-pvc-champagne-oak",
     category: "riflaje-interior",
     active: true,
@@ -455,9 +457,10 @@ export const products: Product[] = [
     ],
     badge: "Nou",
     short:
-      "Riflajul PVC Champagne Oak se remarcă prin nuanța delicată și luminoasă de stejar, cu tonuri calde și rafinate. Textura inspirată de lemnul natural și profilul tridimensional adaugă eleganță, profunzime și echilibru amenajărilor interioare. Finisajul versatil se integrează armonios în stilurile contemporan, minimalist, scandinav și Japandi, fiind ideal în combinație cu nuanțe neutre, piatră naturală și iluminat ambiental. Materialul PVC oferă rezistență la umiditate, greutate redusă și întreținere ușoară, îmbinând estetica premium cu funcționalitatea de zi cu zi.",
+      "Panoul riflaj interior Champagne Oak se remarcă prin nuanța delicată și luminoasă de stejar, cu tonuri calde și rafinate. Textura inspirată de lemnul natural și profilul tridimensional adaugă eleganță, profunzime și echilibru amenajărilor interioare. Finisajul versatil se integrează armonios în stilurile contemporan, minimalist, scandinav și Japandi, fiind ideal în combinație cu nuanțe neutre, piatră naturală și iluminat ambiental. Materialul compozit oferă rezistență la umiditate, greutate redusă și întreținere ușoară, îmbinând estetica premium cu funcționalitatea de zi cu zi. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
     features: [
       "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
       "Culoare: Champagne Oak",
       "Dimensiune: 2900 × 168 × 24 mm",
       "Lățime totală: 168 mm",
@@ -474,7 +477,7 @@ export const products: Product[] = [
     ],
   },
   {
-    title: "Riflaj WPC Premium – Sonoma Waves",
+    title: "Panou Riflaj Interior - Sonoma Waves",
     slug: "riflaj-wpc-premium-sonoma-waves",
     category: "riflaje-interior",
     active: true,
@@ -482,8 +485,10 @@ export const products: Product[] = [
     images: ["/p26.jpg"],
     badge: "Nou",
     short:
-      "Riflaj WPC premium Sonoma Waves, cu design modern și finisaj decorativ elegant, potrivit pentru placarea pereților și tavanelor la interior.",
+      "Panou riflaj interior Sonoma Waves, cu design modern și finisaj decorativ elegant, potrivit pentru placarea pereților și tavanelor la interior. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
     features: [
+      "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
       "Dimensiuni: 2900 × 170 × 15 mm",
       "Finisaj: Sonoma Waves",
       "Utilizare: interior",
@@ -494,7 +499,7 @@ export const products: Product[] = [
   },
 
   {
-    title: "Riflaj WPC Premium – Grey Oak",
+    title: "Panou Riflaj Interior - Grey Oak",
     slug: "riflaj-wpc-grey-oak",
     category: "riflaje-interior",
     active: true,
@@ -502,8 +507,10 @@ export const products: Product[] = [
     images: ["/p3.jpg", "/p3-2.jpg"],
     badge: "Popular",
     short:
-      "Riflaj WPC premium, cu aspect Grey Oak, potrivit pentru pereți decorativi și tavane interioare.",
+      "Riflaj WPC premium, cu aspect Grey Oak, potrivit pentru pereți decorativi și tavane interioare. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
     features: [
+      "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
       "Dimensiuni: 2900 × 168 × 24 mm",
       "Întreținere ușoară",
       "Montaj rapid",
@@ -511,7 +518,7 @@ export const products: Product[] = [
   },
 
   {
-    title: "Riflaj WPC Premium – Sonoma Pin",
+    title: "Panou Riflaj Interior - Sonoma Pin",
     slug: "riflaj-wpc-premium-sonoma-pin",
     category: "riflaje-interior",
     active: true,
@@ -519,8 +526,10 @@ export const products: Product[] = [
     images: ["/p27.jpg"],
     badge: "Nou",
     short:
-      "Riflaj WPC premium Sonoma Pin, cu aspect cald inspirat de lemnul natural, ideal pentru amenajarea pereților și tavanelor la interior.",
+      "Panou riflaj interior Sonoma Pin, cu aspect cald inspirat de lemnul natural, ideal pentru amenajarea pereților și tavanelor la interior. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
     features: [
+      "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
       "Dimensiuni: 2900 × 168 × 24 mm",
       "Finisaj: Sonoma Pin",
       "Utilizare: interior",
@@ -531,7 +540,7 @@ export const products: Product[] = [
   },
 
   {
-    title: "Riflaj WPC Premium – Stejar Waves",
+    title: "Panou Riflaj Interior - Stejar Waves",
     slug: "riflaj-wpc-premium-stejar-waves",
     category: "riflaje-interior",
     active: true,
@@ -539,8 +548,10 @@ export const products: Product[] = [
     images: ["/p28.jpg"],
     badge: "Nou",
     short:
-      "Riflaj WPC premium Stejar Waves, cu finisaj decorativ inspirat de lemnul de stejar, potrivit pentru amenajarea pereților și tavanelor la interior.",
+      "Panou riflaj interior Stejar Waves, cu finisaj decorativ inspirat de lemnul de stejar, potrivit pentru amenajarea pereților și tavanelor la interior. Panoul este fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri.",
     features: [
+      "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
       "Dimensiuni: 2900 × 170 × 15 mm",
       "Finisaj: Stejar Waves",
       "Utilizare: interior",
@@ -550,20 +561,36 @@ export const products: Product[] = [
     ],
   },
 
-  {
-    title: "Riflaj WPC Premium – Pearl White",
-    slug: "riflaj-wpc-pearl-white",
+    {
+    title: "Panou Riflaj Interior - Pearl White",
+    slug: "riflaj-pvc-pearl-white",
     category: "riflaje-interior",
     active: true,
-    image: "/p2.jpg",
-    images: ["/p2.jpg", "/p2-2.jpg"],
-    badge: "Popular",
+    image: "/images/products/riflaje-interior/pearl-white/01.webp",
+    images: [
+      "/images/products/riflaje-interior/pearl-white/01.webp",
+      "/images/products/riflaje-interior/pearl-white/02.webp",
+      "/images/products/riflaje-interior/pearl-white/03.webp",
+      "/images/products/riflaje-interior/pearl-white/04.webp",
+    ],
     short:
-      "Riflaj WPC premium, cu finisaj Pearl White, ideal pentru interioare luminoase, moderne și elegante.",
+      "Panoul Riflaj Interior Pearl White se remarcă prin nuanța luminoasă și elegantă de alb perlat, oferind rafinament și senzația unui spațiu mai aerisit. Profilul tridimensional creează un joc subtil de lumini și umbre, fiind ideal pentru amenajări moderne și minimaliste. Fabricat dintr-un material compozit pe bază de PVC, făină de calciu și polimeri, panoul îmbină estetica premium cu durabilitatea, rezistența la umiditate și întreținerea ușoară.",
     features: [
-      "Dimensiuni: 2900 × 168 × 24 mm",
-      "Întreținere ușoară",
-      "Montaj rapid",
+      "Material: PVC",
+      "Compoziție: PVC, făină de calciu și polimeri",
+      "Culoare: Pearl White",
+      "Dimensiune: 2900 × 168 × 24 mm",
+      "Lățime totală: 168 mm",
+      "Grosime: 24 mm",
+      "Finisaj decorativ premium",
+      "Profil tridimensional cu lamele decorative",
+      "Rezistență la umiditate",
+      "Greutate redusă",
+      "Montaj simplu și rapid",
+      "Curățare și întreținere ușoară",
+      "Nu necesită vopsire sau lăcuire periodică",
+      "Potrivit pentru spații rezidențiale și comerciale",
+      "Utilizare: pereți, tavane și placări decorative interioare",
     ],
   },
   {
