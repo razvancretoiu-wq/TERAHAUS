@@ -26,7 +26,7 @@ const categoryLabel: Record<string, string> = {
 // Prezentare premium generată din datele produsului.
 function getPresentation(product: (typeof products)[number], images: string[]) {
   const isInterior = product.category === "riflaje-interior"
-  if ((!isInterior && product.category !== "riflaje-exterior") || images.length < 4) return undefined
+ if ((!isInterior && product.category !== "riflaje-exterior" && product.category !== "deck") || images.length < 4) return undefined
   if (!product.image.startsWith(`/images/products/${product.category}/`)) return undefined
   const material = product.features.find((feature) => feature.startsWith("Material:"))?.slice("Material:".length).trim()
   if (!material || !(isInterior ? /^PVC\b/i : /^WPC\b/i).test(material)) return undefined
